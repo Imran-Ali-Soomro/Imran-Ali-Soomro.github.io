@@ -133,10 +133,13 @@
   .btn{
     display:inline-block;font-size:14.5px;font-weight:500;padding:11px 18px;border-radius:10px;
     border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    transition:background .24s ease,border-color .24s ease,color .24s ease;
   }
-  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+  .btn:hover,.btn:focus-visible{
+    border-color:transparent;background:linear-gradient(110deg,var(--accent) 8%,#5A6ACF 92%);
+    color:#fff;text-decoration:none;
+  }
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
-  .btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;}
 
   .h-wrap{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;}
   h2{font-size:clamp(24px,3.4vw,30px);letter-spacing:-.02em;font-weight:600;margin:0;}
