@@ -118,6 +118,10 @@
   }
   .hero-title .line{display:block;overflow:hidden;}
   .hero-title .line span{display:inline-block;opacity:0;transform:translateY(42px); animation:riseIn 0.8s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * 0.15s + 0.12s);}
+  .hero-title .line:last-child span{
+    color:var(--accent);background:linear-gradient(110deg,var(--accent) 8%,#5A6ACF 92%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
   @keyframes riseIn{
     0% { opacity:0; transform:translateY(42px); }
     100% { opacity:1; transform:translateY(0); }
