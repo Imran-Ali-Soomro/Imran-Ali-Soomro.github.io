@@ -59,8 +59,18 @@
     background:radial-gradient(circle at 30% 25%, rgba(94,106,207,.10), rgba(94,106,207,0) 64%);
     filter:blur(18px);
     pointer-events:none;
+    z-index:0;
   }
-  .hero-inner{position:relative;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:center;}
+  .hero::after{
+    content:"";position:absolute;inset:-28% -12%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 20% 30%,rgba(14,110,99,.08),transparent 36%),
+      radial-gradient(ellipse at 76% 42%,rgba(90,106,207,.10),transparent 38%),
+      radial-gradient(ellipse at 62% 84%,rgba(14,110,99,.06),transparent 34%);
+    filter:blur(30px);opacity:.72;transform:translate3d(-1%,0,0) scale(1.02);
+    animation:ambientDrift 22s ease-in-out infinite alternate;
+  }
+  .hero-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:center;}
   .hero-copy{min-width:0;}
   .research-visual{
     position:relative;width:310px;height:310px;border-radius:50%;
@@ -95,6 +105,10 @@
     box-shadow:0 10px 30px rgba(15,26,43,.08);animation:labelFloat 5s ease-in-out infinite;
   }
   @keyframes orbitSpin{to{transform:rotate(360deg)}}
+  @keyframes ambientDrift{
+    from{transform:translate3d(-1%,0,0) scale(1.02);}
+    to{transform:translate3d(1%,1%,0) scale(1.06);}
+  }
   @keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   @keyframes labelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
   @keyframes nodePulse{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.18);opacity:1}}
@@ -216,6 +230,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     .hero-title .line span, .reveal-section { animation:none; transition:none; opacity:1; transform:none; }
+    .hero::after{animation:none;transform:none;}
     .research-visual::before,.research-visual::after,.profile-ring,.visual-label,.orbit-node{animation:none;}
   }
 </style>
